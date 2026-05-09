@@ -1,0 +1,89 @@
+
+> aspirant-web@0.0.0 start
+> ng serve --host 127.0.0.1 --port 4300
+
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                [2m | [22m[1mRaw size[22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m               [2m | [22m[36m20.73 kB[39m[2m | [22m
+[32mchunk-SNI3EMCB.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m6.95 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                 [2m | [22m [36m5.73 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m            [2m | [22m[36m95 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m        [2m | [22m[1m33.51 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                [2m | [22m[1mRaw size[22m
+[32mchunk-RIEPLKTI.js[39m  [2m | [22m[2madmin-dashboard-page[22m [2m | [22m[36m47.94 kB[39m[2m | [22m
+[32mchunk-6QTAYZPQ.js[39m  [2m | [22m[2mreal-exam-mode-page[22m  [2m | [22m[36m36.18 kB[39m[2m | [22m
+[32mchunk-SPA5VEZZ.js[39m  [2m | [22m[2mpreparation-mode-page[22m[2m | [22m[36m32.96 kB[39m[2m | [22m
+[32mchunk-OXVEH4EP.js[39m  [2m | [22m[2mpractice-setup-page[22m  [2m | [22m[36m22.25 kB[39m[2m | [22m
+[32mchunk-25ZMD3JD.js[39m  [2m | [22m[2mdashboard-page[22m       [2m | [22m[36m20.75 kB[39m[2m | [22m
+[32mchunk-RZZGW43M.js[39m  [2m | [22m[2mweekly-analysis-page[22m [2m | [22m[36m18.62 kB[39m[2m | [22m
+[32mchunk-TMUIIRKP.js[39m  [2m | [22m[2mresult-analysis-page[22m [2m | [22m[36m14.48 kB[39m[2m | [22m
+[32mchunk-DLOGWUXI.js[39m  [2m | [22m[2mtopic-search-page[22m    [2m | [22m[36m12.36 kB[39m[2m | [22m
+[32mchunk-T22JXNAZ.js[39m  [2m | [22m[2mlanding-page[22m         [2m | [22m[36m10.34 kB[39m[2m | [22m
+[32mchunk-JAVM2KOH.js[39m  [2m | [22m[2mregister-page[22m        [2m | [22m [36m9.18 kB[39m[2m | [22m
+[32mchunk-Q2F5V26H.js[39m  [2m | [22m[2mlogin-page[22m           [2m | [22m [36m8.54 kB[39m[2m | [22m
+[32mchunk-HFRV7AMO.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m7.58 kB[39m[2m | [22m
+[32mchunk-QKNZHQ47.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m5.07 kB[39m[2m | [22m
+
+Application bundle generation complete. [3.462 seconds] - 2026-05-08T17:23:42.929Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4300[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                [2m | [22m[1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                 [2m | [22m [36m6.08 kB[39m[2m | [22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                [2m | [22m[1mRaw size[22m
+[32mchunk-CKZXFPWC.js[39m  [2m | [22m[2madmin-dashboard-page[22m [2m | [22m[36m47.94 kB[39m[2m | [22m
+[32mchunk-ZHMLHZY7.js[39m  [2m | [22m[2mreal-exam-mode-page[22m  [2m | [22m[36m36.18 kB[39m[2m | [22m
+[32mchunk-VI5HOSOE.js[39m  [2m | [22m[2mpreparation-mode-page[22m[2m | [22m[36m32.96 kB[39m[2m | [22m
+[32mchunk-GXSQ4X6Y.js[39m  [2m | [22m[2mpractice-setup-page[22m  [2m | [22m[36m22.25 kB[39m[2m | [22m
+[32mchunk-IBNGJU76.js[39m  [2m | [22m[2mdashboard-page[22m       [2m | [22m[36m20.75 kB[39m[2m | [22m
+[32mchunk-OTAHPPDB.js[39m  [2m | [22m[2mweekly-analysis-page[22m [2m | [22m[36m18.62 kB[39m[2m | [22m
+[32mchunk-WGYM3HOS.js[39m  [2m | [22m[2mresult-analysis-page[22m [2m | [22m[36m14.48 kB[39m[2m | [22m
+[32mchunk-RPYJ7GFB.js[39m  [2m | [22m[2mtopic-search-page[22m    [2m | [22m[36m12.36 kB[39m[2m | [22m
+[32mchunk-UOGGZQ3W.js[39m  [2m | [22m[2mlanding-page[22m         [2m | [22m[36m10.34 kB[39m[2m | [22m
+[32mchunk-A5AIHFGA.js[39m  [2m | [22m[2mregister-page[22m        [2m | [22m [36m9.23 kB[39m[2m | [22m
+[32mchunk-DR5TCD5X.js[39m  [2m | [22m[2mlogin-page[22m           [2m | [22m [36m8.59 kB[39m[2m | [22m
+[32mchunk-6TLFZD44.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m7.80 kB[39m[2m | [22m
+
+Application bundle generation complete. [6.087 seconds] - 2026-05-08T18:08:39.028Z
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [2.834 seconds] - 2026-05-09T04:28:00.383Z
+
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m                [2m | [22m[1mRaw size[22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m               [2m | [22m[36m20.84 kB[39m[2m | [22m
+[32mchunk-HI5YDH3C.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m7.06 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m                 [2m | [22m [36m6.21 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m            [2m | [22m[36m95 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m        [2m | [22m[1m34.20 kB[22m
+
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                [2m | [22m[1mRaw size[22m
+[32mchunk-7VD5WLNX.js[39m  [2m | [22m[2madmin-dashboard-page[22m [2m | [22m[36m47.94 kB[39m[2m | [22m
+[32mchunk-JOWAXAW7.js[39m  [2m | [22m[2mreal-exam-mode-page[22m  [2m | [22m[36m36.18 kB[39m[2m | [22m
+[32mchunk-QP7CYBMF.js[39m  [2m | [22m[2mpreparation-mode-page[22m[2m | [22m[36m32.96 kB[39m[2m | [22m
+[32mchunk-JGL7J3NT.js[39m  [2m | [22m[2mpractice-setup-page[22m  [2m | [22m[36m22.25 kB[39m[2m | [22m
+[32mchunk-AMH5SII7.js[39m  [2m | [22m[2mdashboard-page[22m       [2m | [22m[36m20.75 kB[39m[2m | [22m
+[32mchunk-RWWRZOGR.js[39m  [2m | [22m[2mweekly-analysis-page[22m [2m | [22m[36m18.62 kB[39m[2m | [22m
+[32mchunk-RI7UOMBH.js[39m  [2m | [22m[2mresult-analysis-page[22m [2m | [22m[36m14.48 kB[39m[2m | [22m
+[32mchunk-XJJZQDRB.js[39m  [2m | [22m[2mtopic-search-page[22m    [2m | [22m[36m12.36 kB[39m[2m | [22m
+[32mchunk-GTLLQQEL.js[39m  [2m | [22m[2mforgot-password-page[22m [2m | [22m[36m11.69 kB[39m[2m | [22m
+[32mchunk-4Z3D2QLZ.js[39m  [2m | [22m[2mregister-page[22m        [2m | [22m[36m10.41 kB[39m[2m | [22m
+[32mchunk-LRZZMLIH.js[39m  [2m | [22m[2mlanding-page[22m         [2m | [22m[36m10.34 kB[39m[2m | [22m
+[32mchunk-CKFNW74S.js[39m  [2m | [22m[2mlogin-page[22m           [2m | [22m[36m10.22 kB[39m[2m | [22m
+[32mchunk-F62I5NNP.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m7.80 kB[39m[2m | [22m
+[32mchunk-Y766CZYA.js[39m  [2m | [22m[2m-[22m                    [2m | [22m [36m5.07 kB[39m[2m | [22m
+
+Application bundle generation complete. [1.010 seconds] - 2026-05-09T04:28:14.826Z
+
+Page reload sent to client(s).

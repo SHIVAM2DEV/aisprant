@@ -1,0 +1,2276 @@
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5000
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Users\SHIVAM\Desktop\AISPRANT\backend\Aisprant.Api
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (48ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (33ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (35ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (33ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (33ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (35ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Users" AS u
+          WHERE u."UserId" = @__userId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Users" AS u
+          WHERE u."UserId" = @__userId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?', @p4='?' (DbType = DateTime), @p5='?' (DbType = Int32), @p6='?', @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Users" ("Id", "CreatedAt", "DailyGoalQuestions", "DisplayName", "LastSeenAt", "Level", "PasswordHash", "Role", "UpdatedAt", "UserId", "Xp")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10)
+      RETURNING "IsActive";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Users" AS u
+          WHERE u."UserId" = @__userId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?' (DbType = Int32), @p3='?', @p4='?' (DbType = DateTime), @p5='?' (DbType = Int32), @p6='?', @p7='?' (DbType = Int32), @p8='?' (DbType = DateTime), @p9='?', @p10='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Users" ("Id", "CreatedAt", "DailyGoalQuestions", "DisplayName", "LastSeenAt", "Level", "PasswordHash", "Role", "UpdatedAt", "UserId", "Xp")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10)
+      RETURNING "IsActive";
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted")
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id"
+      FROM "Questions" AS q
+      WHERE q."TopicId" = @__topicId_0
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int32), @p8='?' (DbType = Guid), @p9='?' (DbType = Guid), @p10='?' (DbType = DateTime), @p11='?' (DbType = Boolean), @p12='?' (DbType = Boolean), @p13='?' (DbType = Guid), @p14='?' (DbType = Guid), @p15='?' (DbType = Int32), @p16='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "PracticeSessions" ("Id", "AccuracyPercent", "Mode", "RequestedQuestionCount", "Score", "StartedAt", "SubmittedAt", "TotalSeconds", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+      INSERT INTO "UserAnswers" ("Id", "CreatedAt", "IsCorrect", "IsMarkedForReview", "PracticeSessionId", "QuestionId", "SelectedAnswer", "TimeSpentSeconds")
+      VALUES (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", CASE
+          WHEN u."SelectedAnswer" IS NULL THEN NULL
+          ELSE u."IsCorrect"
+      END, u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 1
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", CASE
+          WHEN u."SelectedAnswer" IS NULL THEN NULL
+          ELSE u."IsCorrect"
+      END, u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 1
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__request_QuestionId_1='?' (DbType = Guid), @__userId_2='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."IsCorrect", u."IsMarkedForReview", u."PracticeSessionId", u."QuestionId", u."SelectedAnswer", u."TimeSpentSeconds", p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId", q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."IsDeleted", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Tags", q."Text", q."TextHi", q."TopicId", q."UpdatedAt"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."QuestionId" = @__request_QuestionId_1 AND p."UserId" = @__userId_2 AND p."Mode" = 1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?' (DbType = Boolean), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "UserAnswers" SET "IsCorrect" = @p0, "SelectedAnswer" = @p1, "TimeSpentSeconds" = @p2
+      WHERE "Id" = @p3;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."SelectedAnswer", u."IsCorrect"
+      FROM "UserAnswers" AS u
+      WHERE u."PracticeSessionId" = @__sessionId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "PracticeSessions" AS p
+      WHERE p."Id" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."SelectedAnswer", u."IsCorrect"
+      FROM "UserAnswers" AS u
+      WHERE u."PracticeSessionId" = @__sessionId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."Id" = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p4='?' (DbType = Guid), @p0='?' (DbType = Decimal), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p8='?' (DbType = Guid), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "PracticeSessions" SET "AccuracyPercent" = @p0, "Score" = @p1, "SubmittedAt" = @p2, "TotalSeconds" = @p3
+      WHERE "Id" = @p4;
+      UPDATE "Users" SET "LastSeenAt" = @p5, "UpdatedAt" = @p6, "Xp" = @p7
+      WHERE "Id" = @p8;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "PracticeSessions" AS p
+      WHERE p."Id" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."SubmittedAt" IS NOT NULL
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__sessionId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND u."PracticeSessionId" = @__sessionId_1
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."AccuracyPercent", p."AverageSecondsPerQuestion", p."CreatedAt", p."ImprovementTopicsJson", p."MostMistakesArea", p."PracticeSessionId", p."StrongTopicsJson", p."UserId", p."WeakTopicsJson"
+      FROM "PerformanceAnalytics" AS p
+      WHERE p."PracticeSessionId" = @__sessionId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = Decimal), @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?' (DbType = Guid), @p7='?', @p8='?' (DbType = Guid), @p9='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "PerformanceAnalytics" ("Id", "AccuracyPercent", "AverageSecondsPerQuestion", "CreatedAt", "ImprovementTopicsJson", "MostMistakesArea", "PracticeSessionId", "StrongTopicsJson", "UserId", "WeakTopicsJson")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = DateTime), @__p_2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT u."IsCorrect", u."TimeSpentSeconds", t."Name" AS "TopicName", p."StartedAt"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND p."StartedAt" >= @__p_1 AND p."StartedAt" < @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = DateTime), @__p_2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT u."IsCorrect", t."Name" AS "TopicName"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND p."StartedAt" >= @__p_1 AND p."StartedAt" < @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__weekStartDate_1='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT w."Id", w."AccuracyTrendPercent", w."CreatedAt", w."TopicProgressJson", w."TotalPracticeSeconds", w."TotalQuestionsSolved", w."UserId", w."WeakToStrongMovementJson", w."WeekEndDate", w."WeekStartDate"
+      FROM "WeeklyReports" AS w
+      WHERE w."UserId" = @__userId_0 AND w."WeekStartDate" = @__weekStartDate_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid), @p7='?', @p8='?' (DbType = Date), @p9='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "WeeklyReports" ("Id", "AccuracyTrendPercent", "CreatedAt", "TopicProgressJson", "TotalPracticeSeconds", "TotalQuestionsSolved", "UserId", "WeakToStrongMovementJson", "WeekEndDate", "WeekStartDate")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = DateTime), @__p_2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT u."IsCorrect", u."TimeSpentSeconds", t."Name" AS "TopicName", p."StartedAt"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND p."StartedAt" >= @__p_1 AND p."StartedAt" < @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = DateTime), @__p_2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT u."IsCorrect", t."Name" AS "TopicName"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND p."StartedAt" >= @__p_1 AND p."StartedAt" < @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__weekStartDate_1='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT w."Id", w."AccuracyTrendPercent", w."CreatedAt", w."TopicProgressJson", w."TotalPracticeSeconds", w."TotalQuestionsSolved", w."UserId", w."WeakToStrongMovementJson", w."WeekEndDate", w."WeekStartDate"
+      FROM "WeeklyReports" AS w
+      WHERE w."UserId" = @__userId_0 AND w."WeekStartDate" = @__weekStartDate_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (72ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (66ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (24ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (8ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted")
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id", q."TopicId", t."Name", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty"
+      FROM "Questions" AS q
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE q."TopicId" = @__topicId_0 AND NOT (q."IsDeleted") AND NOT (t."IsDeleted")
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Topics" AS t
+          WHERE t."Id" = @__id_0 AND NOT (t."IsDeleted"))
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__topicId_0='?' (DbType = Guid), @__p_2='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT q."Id"
+      FROM "Questions" AS q
+      WHERE q."TopicId" = @__topicId_0
+      ORDER BY random()
+      LIMIT @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = DateTime), @p6='?' (DbType = DateTime), @p7='?' (DbType = Int32), @p8='?' (DbType = Guid), @p9='?' (DbType = Guid), @p10='?' (DbType = DateTime), @p11='?' (DbType = Boolean), @p12='?' (DbType = Boolean), @p13='?' (DbType = Guid), @p14='?' (DbType = Guid), @p15='?' (DbType = Int32), @p16='?' (DbType = Int32), @p17='?' (DbType = Guid), @p18='?' (DbType = DateTime), @p19='?' (DbType = Boolean), @p20='?' (DbType = Boolean), @p21='?' (DbType = Guid), @p22='?' (DbType = Guid), @p23='?' (DbType = Int32), @p24='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "PracticeSessions" ("Id", "AccuracyPercent", "Mode", "RequestedQuestionCount", "Score", "StartedAt", "SubmittedAt", "TotalSeconds", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
+      INSERT INTO "UserAnswers" ("Id", "CreatedAt", "IsCorrect", "IsMarkedForReview", "PracticeSessionId", "QuestionId", "SelectedAnswer", "TimeSpentSeconds")
+      VALUES (@p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16);
+      INSERT INTO "UserAnswers" ("Id", "CreatedAt", "IsCorrect", "IsMarkedForReview", "PracticeSessionId", "QuestionId", "SelectedAnswer", "TimeSpentSeconds")
+      VALUES (@p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__questionId_1='?' (DbType = Guid), @__userId_2='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."IsCorrect", u."IsMarkedForReview", u."PracticeSessionId", u."QuestionId", u."SelectedAnswer", u."TimeSpentSeconds", p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."QuestionId" = @__questionId_1 AND p."UserId" = @__userId_2 AND p."Mode" = 2
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "UserAnswers" SET "SelectedAnswer" = @p0, "TimeSpentSeconds" = @p1
+      WHERE "Id" = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__questionId_1='?' (DbType = Guid), @__userId_2='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."IsCorrect", u."IsMarkedForReview", u."PracticeSessionId", u."QuestionId", u."SelectedAnswer", u."TimeSpentSeconds", p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."QuestionId" = @__questionId_1 AND p."UserId" = @__userId_2 AND p."Mode" = 2
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']
+      UPDATE "UserAnswers" SET "IsMarkedForReview" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__questionId_1='?' (DbType = Guid), @__userId_2='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."IsCorrect", u."IsMarkedForReview", u."PracticeSessionId", u."QuestionId", u."SelectedAnswer", u."TimeSpentSeconds", p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."QuestionId" = @__questionId_1 AND p."UserId" = @__userId_2 AND p."Mode" = 2
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = Boolean)], CommandType='Text', CommandTimeout='30']
+      UPDATE "UserAnswers" SET "IsMarkedForReview" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__questionId_1='?' (DbType = Guid), @__userId_2='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."IsCorrect", u."IsMarkedForReview", u."PracticeSessionId", u."QuestionId", u."SelectedAnswer", u."TimeSpentSeconds", p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."QuestionId" = @__questionId_1 AND p."UserId" = @__userId_2 AND p."Mode" = 2
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (DbType = Int32), @p1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "UserAnswers" SET "SelectedAnswer" = @p0, "TimeSpentSeconds" = @p1
+      WHERE "Id" = @p2;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "PracticeSessions" AS p
+      WHERE p."Id" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."IsCorrect", u."IsMarkedForReview", u."PracticeSessionId", u."QuestionId", u."SelectedAnswer", u."TimeSpentSeconds", q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."IsDeleted", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Tags", q."Text", q."TextHi", q."TopicId", q."UpdatedAt"
+      FROM "UserAnswers" AS u
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."Id" = @__userId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p4='?' (DbType = Guid), @p0='?' (DbType = Decimal), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime), @p3='?' (DbType = Int32), @p6='?' (DbType = Guid), @p5='?' (DbType = Boolean), @p10='?' (DbType = Guid), @p7='?' (DbType = DateTime), @p8='?' (DbType = DateTime), @p9='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      UPDATE "PracticeSessions" SET "AccuracyPercent" = @p0, "Score" = @p1, "SubmittedAt" = @p2, "TotalSeconds" = @p3
+      WHERE "Id" = @p4;
+      UPDATE "UserAnswers" SET "IsCorrect" = @p5
+      WHERE "Id" = @p6;
+      UPDATE "Users" SET "LastSeenAt" = @p7, "UpdatedAt" = @p8, "Xp" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."AccuracyPercent", p."Mode", p."RequestedQuestionCount", p."Score", p."StartedAt", p."SubmittedAt", p."TotalSeconds", p."UserId"
+      FROM "PracticeSessions" AS p
+      WHERE p."Id" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."SubmittedAt" IS NOT NULL
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__sessionId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND u."PracticeSessionId" = @__sessionId_1
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__sessionId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."AccuracyPercent", p."AverageSecondsPerQuestion", p."CreatedAt", p."ImprovementTopicsJson", p."MostMistakesArea", p."PracticeSessionId", p."StrongTopicsJson", p."UserId", p."WeakTopicsJson"
+      FROM "PerformanceAnalytics" AS p
+      WHERE p."PracticeSessionId" = @__sessionId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = Decimal), @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?' (DbType = Guid), @p7='?', @p8='?' (DbType = Guid), @p9='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "PerformanceAnalytics" ("Id", "AccuracyPercent", "AverageSecondsPerQuestion", "CreatedAt", "ImprovementTopicsJson", "MostMistakesArea", "PracticeSessionId", "StrongTopicsJson", "UserId", "WeakTopicsJson")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__sessionId_0='?' (DbType = Guid), @__userId_1='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", p."RequestedQuestionCount", p."StartedAt", p."SubmittedAt", p."TotalSeconds", q."TopicId", t."Name", u."Id", u."QuestionId", q."Text", q."OptionA", q."OptionB", q."OptionC", q."OptionD", q."Difficulty", u."SelectedAnswer", u."IsMarkedForReview", u."TimeSpentSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE u."PracticeSessionId" = @__sessionId_0 AND p."UserId" = @__userId_1 AND p."Mode" = 2
+      ORDER BY u."CreatedAt"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (13ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = DateTime), @__p_2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT u."IsCorrect", u."TimeSpentSeconds", t."Name" AS "TopicName", p."StartedAt"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND p."StartedAt" >= @__p_1 AND p."StartedAt" < @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = DateTime), @__p_2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT u."IsCorrect", t."Name" AS "TopicName"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL AND p."StartedAt" >= @__p_1 AND p."StartedAt" < @__p_2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__weekStartDate_1='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      SELECT w."Id", w."AccuracyTrendPercent", w."CreatedAt", w."TopicProgressJson", w."TotalPracticeSeconds", w."TotalQuestionsSolved", w."UserId", w."WeakToStrongMovementJson", w."WeekEndDate", w."WeekStartDate"
+      FROM "WeeklyReports" AS w
+      WHERE w."UserId" = @__userId_0 AND w."WeekStartDate" = @__weekStartDate_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Decimal), @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid), @p7='?', @p8='?' (DbType = Date), @p9='?' (DbType = Date)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "WeeklyReports" ("Id", "AccuracyTrendPercent", "CreatedAt", "TopicProgressJson", "TotalPracticeSeconds", "TotalQuestionsSolved", "UserId", "WeakToStrongMovementJson", "WeekEndDate", "WeekStartDate")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (18ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?', @p5='?' (DbType = DateTime), @p6='?', @p7='?' (DbType = Guid), @p10='?' (DbType = Guid), @p8='?' (DbType = DateTime), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "RefreshTokens" ("Id", "CreatedAt", "DeviceName", "ExpiresAt", "IpAddress", "RevokedAt", "TokenHash", "UserId")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "LastSeenAt" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Questions" AS q
+      WHERE NOT (q."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__today_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM (
+          SELECT DISTINCT p."UserId"
+          FROM "PracticeSessions" AS p
+          WHERE p."StartedAt" >= @__today_0
+      ) AS t
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+      WHERE u."LastSeenAt" IS NOT NULL AND u."LastSeenAt" >= now() + INTERVAL '-10 mins'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "PracticeSessions" AS p
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@__sevenDaysAgo_0='?' (DbType = DateTime), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name", count(*)::int AS "Count"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."StartedAt" >= @__sevenDaysAgo_0
+      GROUP BY t."Name"
+      ORDER BY count(*)::int DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "AdminAuditLogs" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", u."UserId", t."Action", t."EntityName", t."EntityId", t."Details", t."CreatedAt"
+      FROM (
+          SELECT a."Id", a."Action", a."AdminUserId", a."CreatedAt", a."Details", a."EntityId", a."EntityName"
+          FROM "AdminAuditLogs" AS a
+          ORDER BY a."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Users" AS u ON t."AdminUserId" = u."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."Name", t."Slug", t."ParentTopic", (
+          SELECT count(*)::int
+          FROM "Questions" AS q
+          WHERE t."Id" = q."TopicId" AND NOT (q."IsDeleted"))
+      FROM "Topics" AS t
+      WHERE NOT (t."IsDeleted")
+      ORDER BY t."Name"
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Id", t."TopicId", t0."Name", t."Text", t."TextHi", t."OptionA", t."OptionB", t."OptionC", t."OptionD", t."OptionAHi", t."OptionBHi", t."OptionCHi", t."OptionDHi", t."CorrectAnswer", t."Explanation", t."ExplanationHi", t."Difficulty"
+      FROM (
+          SELECT q."Id", q."CorrectAnswer", q."CreatedAt", q."Difficulty", q."Explanation", q."ExplanationHi", q."OptionA", q."OptionAHi", q."OptionB", q."OptionBHi", q."OptionC", q."OptionCHi", q."OptionD", q."OptionDHi", q."Text", q."TextHi", q."TopicId"
+          FROM "Questions" AS q
+          WHERE NOT (q."IsDeleted")
+          ORDER BY q."CreatedAt" DESC
+          LIMIT @__p_1 OFFSET @__p_0
+      ) AS t
+      INNER JOIN "Topics" AS t0 ON t."TopicId" = t0."Id"
+      ORDER BY t."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."Id" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Guid), @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?', @p7='?', @p10='?' (DbType = Guid), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "AdminAuditLogs" ("Id", "Action", "AdminUserId", "CreatedAt", "Details", "EntityId", "EntityName", "IpAddress")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "IsActive" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."Id" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Guid), @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?', @p7='?', @p10='?' (DbType = Guid), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "AdminAuditLogs" ("Id", "Action", "AdminUserId", "CreatedAt", "Details", "EntityId", "EntityName", "IpAddress")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "IsActive" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."Id" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Guid), @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?', @p7='?', @p10='?' (DbType = Guid), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "AdminAuditLogs" ("Id", "Action", "AdminUserId", "CreatedAt", "Details", "EntityId", "EntityName", "IpAddress")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "IsActive" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."Id" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Int32), @p2='?' (DbType = Guid), @p3='?' (DbType = DateTime), @p4='?', @p5='?', @p6='?', @p7='?', @p10='?' (DbType = Guid), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "AdminAuditLogs" ("Id", "Action", "AdminUserId", "CreatedAt", "Details", "EntityId", "EntityName", "IpAddress")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      UPDATE "Users" SET "IsActive" = @p8, "UpdatedAt" = @p9
+      WHERE "Id" = @p10;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "Users" AS u
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__p_1='?' (DbType = Int32), @__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."UserId", u."DisplayName", u."Role", u."IsActive", u."DailyGoalQuestions", u."Xp", u."Level", u."LastSeenAt", u."CreatedAt"
+      FROM "Users" AS u
+      ORDER BY u."CreatedAt" DESC
+      LIMIT @__p_1 OFFSET @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@__hash_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."CreatedAt", r."DeviceName", r."ExpiresAt", r."IpAddress", r."RevokedAt", r."TokenHash", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."TokenHash" = @__hash_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "RevokedAt" = @p0
+      WHERE "Id" = @p1;
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedUserId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT u."Id", u."CreatedAt", u."DailyGoalQuestions", u."DisplayName", u."IsActive", u."LastSeenAt", u."Level", u."PasswordHash", u."Role", u."UpdatedAt", u."UserId", u."Xp"
+      FROM "Users" AS u
+      WHERE u."UserId" = @__normalizedUserId_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (64ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t."Name" AS "TopicName", count(*)::int AS "TotalQuestions", count(*) FILTER (WHERE u."IsCorrect")::int AS "CorrectCount", COALESCE(sum(u."TimeSpentSeconds"), 0)::int AS "TotalSeconds"
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+      INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+      GROUP BY t."Name"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(u."TimeSpentSeconds"), 0)::int
+      FROM "UserAnswers" AS u
+      INNER JOIN "PracticeSessions" AS p ON u."PracticeSessionId" = p."Id"
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL AND u."SelectedAnswer" IS NOT NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@__userId_0='?' (DbType = Guid), @__p_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."Id", COALESCE((
+          SELECT t."Name"
+          FROM "UserAnswers" AS u
+          INNER JOIN "Questions" AS q ON u."QuestionId" = q."Id"
+          INNER JOIN "Topics" AS t ON q."TopicId" = t."Id"
+          WHERE p."Id" = u."PracticeSessionId"
+          LIMIT 1), 'Practice'), p."Mode", p."Score", (
+          SELECT count(*)::int
+          FROM "UserAnswers" AS u0
+          WHERE p."Id" = u0."PracticeSessionId"), p."AccuracyPercent", p."TotalSeconds", p."StartedAt"
+      FROM "PracticeSessions" AS p
+      WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ORDER BY p."StartedAt" DESC
+      LIMIT @__p_1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      SELECT t.c
+      FROM (
+          SELECT DISTINCT date_trunc('day', p."StartedAt" AT TIME ZONE 'UTC') AS c
+          FROM "PracticeSessions" AS p
+          WHERE p."UserId" = @__userId_0 AND p."SubmittedAt" IS NOT NULL
+      ) AS t
+      ORDER BY t.c DESC
