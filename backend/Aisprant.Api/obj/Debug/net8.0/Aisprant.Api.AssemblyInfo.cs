@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Aisprant.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f679010197534bf51ac21ff4bf62b4a0ccd746c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Aisprant.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Aisprant.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
